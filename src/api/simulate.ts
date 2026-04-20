@@ -97,20 +97,36 @@ export async function simulateWorkflow(
   const orderedNodes = topologicalSort(nodes, edges);
   const baseTime = Date.now();
 
-  const steps: SimulationStep[] = orderedNodes.map((node, index) => ({
-    stepNumber: index + 1,
-    nodeId: node.id,
-    nodeType: node.data.type,
-    label:
-      node.data.type === 'end'
-        ? node.data.endMessage || 'End'
-        : 'title' in node.data
-          ? (node.data.title as string) || node.data.type
-          : node.data.type,
-    status: 'completed' as const,
-    message: getStepMessage(node.data),
-    timestamp: new Date(baseTime + index * 2000).toISOString(),
-  }));
+  const steps: SimulationStep[] = orderedNodes.map((node, index) => {
+    const data = node.data;
+    let label: string;
+    switch (data.type) {
+      case 'start':
+        label = data.title || 'Start';
+        break;
+      case 'task':
+        label = data.title || 'Task';
+        break;
+      case 'approval':
+        label = data.title || 'Approval';
+        break;
+      case 'automated':
+        label = data.title || 'Automation';
+        break;
+      case 'end':
+        label = data.endMessage || 'End';
+        break;
+    }
+    return {
+      stepNumber: index + 1,
+      nodeId: node.id,
+      nodeType: data.type,
+      label,
+      status: 'completed' as const,
+      message: getStepMessage(data),
+      timestamp: new Date(baseTime + index * 2000).toISOString(),
+    };
+  });
 
   return {
     success: true,

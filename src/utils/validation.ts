@@ -80,12 +80,25 @@ export function validateWorkflow(
   if (nodes.length > 1) {
     nodes.forEach((node) => {
       if (!connectedIds.has(node.id)) {
-        const label =
-          node.data.type === 'end'
-            ? node.data.endMessage || 'End'
-            : 'title' in node.data
-              ? (node.data as { title: string }).title || node.data.type
-              : node.data.type;
+        const data = node.data;
+        let label: string;
+        switch (data.type) {
+          case 'start':
+            label = data.title || 'Start';
+            break;
+          case 'task':
+            label = data.title || 'Task';
+            break;
+          case 'approval':
+            label = data.title || 'Approval';
+            break;
+          case 'automated':
+            label = data.title || 'Automation';
+            break;
+          case 'end':
+            label = data.endMessage || 'End';
+            break;
+        }
         errors.push({
           type: 'warning',
           message: `Node "${label}" is not connected to any other node.`,
