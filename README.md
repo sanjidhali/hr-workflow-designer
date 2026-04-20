@@ -3,7 +3,7 @@
 A production-quality visual workflow builder for HR teams. Designed to let administrators create, configure, and simulate HR processes such as employee onboarding, approval chains, and automated task execution — all through an interactive drag-and-drop canvas.
 
 ## Live Demo
-hr-workflow-designer-sanjidhalis-projects.vercel.app
+https://hr-workflow-designer-sanjidhalis-projects.vercel.app/
 
 ---
 
